@@ -1,0 +1,29 @@
+--- a/app/root.jsx
++++ b/app/root.jsx
+@@ -13,6 +13,7 @@
+ import resetStyles from '~/styles/reset.css?url';
+ import appStyles from '~/styles/app.css?url';
+ import {PageLayout} from './components/PageLayout';
++import {VendoTracking} from '~/components/VendoTrackingMixpanel';
+
+ /**
+  * This is important to avoid re-fetching root queries on sub-navigations
+@@ -82,6 +83,10 @@ export async function loader(args) {
+       country: args.context.storefront.i18n.country,
+       language: args.context.storefront.i18n.language,
+     },
++    tracking: {
++      mixpanelToken: env.PUBLIC_MIXPANEL_TOKEN ?? '',
++      mixpanelDebug: env.PUBLIC_MIXPANEL_DEBUG === 'true',
++    },
+   };
+ }
+
+@@ -160,6 +165,7 @@ export function Layout({children}) {
+             consent={data.consent}
+           >
+             <PageLayout {...data}>{children}</PageLayout>
++            <VendoTracking config={data.tracking} />
+           </Analytics.Provider>
+         ) : (
+           children
