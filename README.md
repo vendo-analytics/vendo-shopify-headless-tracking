@@ -124,3 +124,9 @@ npm run codegen        # regenerate GraphQL types from your store schema
 For Customer Account API setup (`/account` section), follow step 1 and 2 of
 the Shopify guide:
 <https://shopify.dev/docs/custom-storefronts/building-with-the-customer-account-api/hydrogen#step-1-set-up-a-public-domain-for-local-development>
+
+## Resources
+
+- [Vendo Marketing Data Platform](https://vendodata.com)
+- [Vendo Shopify Integration](https://vendodata.com/integrations/shopify)
+- [Vendo Open Source Hub](https://vendodata.com/open-source)
